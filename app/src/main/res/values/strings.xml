@@ -1,0 +1,6 @@
+<resources>
+	<string name="app_name">Calculadora Aposentadoria</string>
+	<string name="app_creator">Rafael Cabral Lopes</string>
+	<string name="text_idade_hint">Digite sua idade</string>
+	<string name="button_calcular">Calcular</string>
+</resources>

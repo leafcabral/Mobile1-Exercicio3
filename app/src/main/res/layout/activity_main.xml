@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/main"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	tools:context=".MainActivity">
+
+	<androidx.constraintlayout.widget.Guideline
+		android:id="@+id/guidelineLeft"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		app:layout_constraintGuide_percent="0.06" />
+
+	<androidx.constraintlayout.widget.Guideline
+		android:id="@+id/guidelineRight"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		app:layout_constraintGuide_percent="0.94" />
+
+	<androidx.constraintlayout.widget.Guideline
+		android:id="@+id/guidelineTop"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:orientation="horizontal"
+		app:layout_constraintGuide_percent="0.06" />
+
+	<Spinner
+		android:id="@+id/spinnerSexo"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:paddingVertical="15dp"
+		app:layout_constraintEnd_toStartOf="@+id/guidelineRight"
+		app:layout_constraintStart_toStartOf="@+id/guidelineLeft"
+		app:layout_constraintTop_toTopOf="@+id/guidelineTop"/>
+
+	<EditText
+		android:id="@+id/editTextIdade"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:paddingVertical="15dp"
+		app:layout_constraintEnd_toStartOf="@id/guidelineRight"
+		app:layout_constraintStart_toStartOf="@id/guidelineLeft"
+		app:layout_constraintTop_toBottomOf="@id/spinnerSexo"
+		android:hint="@string/text_idade_hint"
+		android:maxLength="3"
+		android:inputType="number"
+		android:digits="1234567890"/>
+
+	<Button
+		android:id="@+id/buttonCalcular"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:text="@string/button_calcular"
+		app:layout_constraintEnd_toStartOf="@id/guidelineRight"
+		app:layout_constraintStart_toStartOf="@id/guidelineLeft"
+		app:layout_constraintTop_toBottomOf="@+id/editTextIdade"/>
+
+	<TextView
+		android:id="@+id/textResultado"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:textAlignment="center"
+		app:layout_constraintEnd_toStartOf="@id/guidelineRight"
+		app:layout_constraintStart_toStartOf="@id/guidelineLeft"
+		app:layout_constraintTop_toBottomOf="@+id/buttonCalcular"/>
+
+	<TextView
+		android:id="@+id/textAppCreator"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:text="@string/app_creator"
+		android:textAlignment="center"
+		android:textSize="30sp"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toStartOf="@id/guidelineRight"
+		app:layout_constraintStart_toStartOf="@id/guidelineLeft"
+		app:layout_constraintTop_toBottomOf="@id/textResultado" />
+</androidx.constraintlayout.widget.ConstraintLayout>
