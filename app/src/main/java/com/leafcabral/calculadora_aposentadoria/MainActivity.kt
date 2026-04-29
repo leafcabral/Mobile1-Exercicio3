@@ -33,6 +33,7 @@ class MainActivity : AppCompatActivity() {
 			android.R.layout.simple_spinner_item,
 			sexos
 		)
+		spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
 		binding.spinnerSexo.adapter = spinnerAdapter
 
 	}
