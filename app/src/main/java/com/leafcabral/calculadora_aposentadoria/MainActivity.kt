@@ -20,6 +20,13 @@ class MainActivity : AppCompatActivity() {
 		binding = ActivityMainBinding.inflate(layoutInflater)
 		setContentView(binding.root)
 
+		configurarSpinner()
+
+		binding.buttonCalcular.setOnClickListener{ calcularIdadeAposentadoria() }
+	}
+
+
+	fun configurarSpinner() {
 		val sexos = listOf("Masculino", "Feminino")
 		val spinnerAdapter = ArrayAdapter(
 			this,
@@ -28,8 +35,8 @@ class MainActivity : AppCompatActivity() {
 		)
 		binding.spinnerSexo.adapter = spinnerAdapter
 
-		binding.buttonCalcular.setOnClickListener{ calcularIdadeAposentadoria() }
 	}
+
 
 	fun calcularIdadeAposentadoria() {
 		val sexo = binding.spinnerSexo.selectedItem.toString().trim().lowercase()
@@ -39,11 +46,10 @@ class MainActivity : AppCompatActivity() {
 			return
 		}
 
-		var resultado = 0
-		if (sexo == "masculino") {
-			resultado = IDADE_MASCULINO - idade
+		val resultado = if (sexo == "masculino") {
+			IDADE_MASCULINO - idade
 		} else {
-			resultado = IDADE_FEMININO - idade
+			IDADE_FEMININO - idade
 		}
 
 		if (resultado > 0) {
